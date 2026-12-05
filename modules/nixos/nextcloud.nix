@@ -53,7 +53,7 @@ in
 
     services.nextcloud = {
       enable = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
       hostName = "${cfg.subDomainName}.${cfg.baseDomainName}";
       https = true;
       datadir = cfg.dataDir;
@@ -97,8 +97,6 @@ in
       config = {
         dbtype = "pgsql";
         dbhost = "/run/postgresql";
-        adminuser = "admin";
-        adminpassFile = cfg.adminpassFile;
       };
 
       extraApps = with config.services.nextcloud.package.packages.apps; {

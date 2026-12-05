@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   lib,
   ...
 }:
@@ -9,7 +8,6 @@
 {
   imports = [
     ../../modules/home-manager/common.nix
-    inputs.zen-browser.homeModules.beta
   ];
 
   # Let Home Manager install and manage itself.

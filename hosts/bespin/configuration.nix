@@ -23,12 +23,12 @@ in
   # Standard system settings
 
   fileSystems.${filesPath} = {
-    device = "192.168.0.205:/mnt/data/files";
+    device = "192.168.1.205:/mnt/data/files";
     fsType = "nfs";
   };
 
   fileSystems.${mediaPath} = {
-    device = "192.168.0.205:/mnt/data/media";
+    device = "192.168.1.205:/mnt/data/media";
     fsType = "nfs";
   };
 
@@ -209,8 +209,8 @@ in
     format = "binary";
   };
   sops.secrets.forgejo-runner = {
-    sopsFile = ./secrets/forgejo-runner.env;
-    format = "dotenv";
+    sopsFile = ./secrets/forgejo-runner.key;
+    format = "binary";
   };
 
   homepage = {

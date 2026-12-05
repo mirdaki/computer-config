@@ -7,6 +7,6 @@
     ./gnome.nix
     ./gnome-extensions.nix
     ./gpg.nix
-    ./zed.nix
+    ./zen.nix
   ];
 }

@@ -1,16 +1,21 @@
 {
-  lib,
   config,
+  inputs,
+  lib,
   pkgs,
   ...
 }:
 
 let
-  cfg = config.zed;
+  cfg = config.zen;
 in
 {
+  imports = [
+    inputs.zen-browser.homeModules.beta
+  ];
+
   options = {
-    zed.enable = lib.mkEnableOption "enable zed module";
+    zen.enable = lib.mkEnableOption "enable zen module";
   };
 
   config = lib.mkIf cfg.enable {

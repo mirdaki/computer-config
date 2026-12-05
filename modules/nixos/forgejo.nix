@@ -109,20 +109,20 @@ in
         };
       };
 
-      gitea-actions-runner = {
-        package = pkgs.forgejo-runner;
+      forgejo-runner = {
         instances.default = {
           enable = true;
-          name = "default-forgejo-runner";
+          settings = {
+            server.connections.default.url = "https://${cfg.subDomainName}.${cfg.baseDomainName}/";
+            server.connections.default.uuid = "bd911373-bcc9-4d61-8be6-b0503a0076f1";
+            runner.labels = [
+              "debian-latest:docker://debian:latest-backports"
+              "nixos-latest:docker://nixos/nix"
+            ];
+          };
           # To register a runners you will need to generate a token. https://forgejo.org/docs/latest/user/actions/#forgejo-runner
           # tokenFile should be in format TOKEN=<secret>, since it's EnvironmentFile for systemd
-          tokenFile = cfg.runnerSecretFile;
-          url = "https://${cfg.subDomainName}.${cfg.baseDomainName}/";
-          labels = [
-            "debian-latest:docker://debian:latest-backports"
-            "nixos-latest:docker://nixos/nix"
-          ];
-          settings = { };
+          secrets.server.connections.default.token_url = cfg.runnerSecretFile;
         };
       };
     };

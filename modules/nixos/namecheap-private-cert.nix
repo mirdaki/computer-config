@@ -28,9 +28,10 @@ in
       certs.${cfg.domainName} = {
         domain = "*.${cfg.domainName}";
         dnsProvider = "namecheap";
+        # TODO: Remove comment in the futre, now that dnsPropagationCheck was split into an authoritative and a recursive check
         # Ran into issues with the check never succeeding, even though the records were created
         # False fixed it then, but in other cases I needed true. Leaving it that way for now
-        dnsPropagationCheck = true;
+        dnsAuthoritativePropagationCheck = true;
         credentialFiles = {
           "NAMECHEAP_API_KEY_FILE" = cfg.credentialsFile;
           "NAMECHEAP_API_USER_FILE" = cfg.userFile;
