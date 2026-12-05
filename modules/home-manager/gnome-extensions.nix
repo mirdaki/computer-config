@@ -29,6 +29,8 @@ in
         };
 
         "org/gnome/shell/extensions/appindicator" = {
+          compact-mode-enabled = true;
+          legacy-tray-enabled = true;
           icon-opacity = 240;
           icon-saturation = 2.7755575615628914e-17;
         };
@@ -56,6 +58,9 @@ in
 
       gnomeExtensions.appindicator
       gnomeExtensions.dash-to-dock
+
+      # Needed to fix an issue where ProtonVPN disappears from the indicator because of this failing
+      gjs
     ];
 
   };

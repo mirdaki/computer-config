@@ -18,7 +18,6 @@ in
 
     home.packages = with pkgs; [
       fzf
-      helix
       zenith
       zoxide
     ];

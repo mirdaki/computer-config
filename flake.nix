@@ -14,8 +14,12 @@
     foundryvtt.url = "github:reckenrode/nix-foundryvtt/f1b401831d796dd94cf5a11b65fd169a199d4ff0";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        # IMPORTANT: To ensure compatibility with the latest Firefox version, use nixpkgs-unstable.
+        nixpkgs.follows = "nixpkgs-unstable";
+        home-manager.follows = "home-manager";
+      };
     };
   };
 
@@ -34,6 +38,32 @@
     }:
     {
       nixosConfigurations = {
+
+        lothal = nixpkgs.lib.nixosSystem rec {
+          system = "x86_64-linux";
+          specialArgs = {
+            pkgs-unstable = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
+          };
+          modules = [
+            ./hosts/lothal/configuration.nix
+            sops-nix.nixosModules.sops
+            nixos-hardware.nixosModules.framework-intel-core-ultra-series3
+            nix-flatpak.nixosModules.nix-flatpak
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+              };
+              home-manager.users.matthew = import ./hosts/lothal/home.nix;
+            }
+            foundryvtt.nixosModules.foundryvtt
+          ];
+        };
 
         corellia = nixpkgs.lib.nixosSystem rec {
           system = "x86_64-linux";

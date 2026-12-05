@@ -15,6 +15,7 @@
     ./forgejo.nix
     ./foundryvtt-router.nix
     ./foundryvtt.nix
+    ./gnome-fingerprint.nix
     ./headscale.nix
     ./home-assistant-oidc.nix
     ./homepage.nix

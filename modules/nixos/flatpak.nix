@@ -1,4 +1,4 @@
-# Using this flake for managing flatpak services and installing packages 
+# Using this flake for managing flatpak services and installing packages
 # https://github.com/gmodena/nix-flatpak
 {
   lib,

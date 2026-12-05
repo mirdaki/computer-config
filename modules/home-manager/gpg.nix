@@ -7,7 +7,7 @@
 }:
 
 let
-  cfg = config.git;
+  cfg = config.gpg;
 in
 {
   options = {

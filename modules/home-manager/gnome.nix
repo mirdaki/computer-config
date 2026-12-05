@@ -21,13 +21,18 @@ in
     dconf = {
       enable = true;
       settings = {
-        "org/gnome/desktop/background" = {
-          color-shading-type = "solid";
-          picture-options = "zoom";
-          picture-uri = "file:///run/current-system/sw/share/backgrounds/gnome/adwaita-l.jxl";
-          picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/gnome/adwaita-d.jxl";
-          primary-color = "#3071AE";
-          secondary-color = "#000000";
+        "org/gnome/desktop/break-reminders" = {
+          selected-breaks = [ "eyesight" ];
+        };
+
+        "org/gnome/desktop/break-reminders/eyesight" = {
+          play-sound = true;
+        };
+
+        "org/gnome/desktop/break-reminders/movement" = {
+          duration-seconds = mkUint32 300;
+          interval-seconds = mkUint32 1800;
+          play-sound = true;
         };
 
         "org/gnome/desktop/datetime" = {
@@ -35,71 +40,37 @@ in
         };
 
         "org/gnome/desktop/interface" = {
+          accent-color = "orange";
           clock-format = "12h";
           color-scheme = "prefer-dark";
           show-battery-percentage = true;
         };
 
-        "org/gnome/desktop/notifications" = {
-          application-children = [
-            "firefox"
-            "org-gnome-texteditor"
-            "org-gnome-console"
-            "org-gnome-settings"
-            "code"
-            "org-gnome-nautilus"
-            "com-nextcloud-desktopclient-nextcloud"
-          ];
-        };
-
-        "org/gnome/desktop/notifications/application/code" = {
-          application-id = "code.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/com-nextcloud-desktopclient-nextcloud" = {
-          application-id = "com.nextcloud.desktopclient.nextcloud.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/firefox" = {
-          application-id = "firefox.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/gnome-power-panel" = {
-          application-id = "gnome-power-panel.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/org-gnome-console" = {
-          application-id = "org.gnome.Console.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/org-gnome-nautilus" = {
-          application-id = "org.gnome.Nautilus.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/org-gnome-settings" = {
-          application-id = "org.gnome.Settings.desktop";
-        };
-
-        "org/gnome/desktop/notifications/application/org-gnome-texteditor" = {
-          application-id = "org.gnome.TextEditor.desktop";
+        "org/gnome/desktop/peripherals/mouse" = {
+          natural-scroll = false;
         };
 
         "org/gnome/desktop/peripherals/touchpad" = {
-          click-method = "areas";
+          click-method = "fingers";
           tap-to-click = false;
+          two-finger-scrolling-enabled = true;
         };
 
-        "org/gnome/desktop/sound" = {
-          event-sounds = true;
-          theme-name = "__custom";
+        "org/gnome/desktop/search-providers" = {
+          enabled = [ "org.gnome.Weather.desktop" ];
+          sort-order = [
+            "org.gnome.Settings.desktop"
+            "org.gnome.Contacts.desktop"
+            "org.gnome.Nautilus.desktop"
+          ];
         };
 
         "org/gnome/desktop/wm/keybindings" = {
           close = [ "<Super>w" ];
           switch-applications = [ ];
           switch-applications-backward = [ ];
-          switch-to-workspace-left = [ "<Control><Super>Home" ];
-          switch-to-workspace-right = [ "<Control><Super>End" ];
+          switch-to-workspace-left = [ "<Control><Super>Left" ];
+          switch-to-workspace-right = [ "<Control><Super>Right" ];
           switch-windows = [ "<Alt>Tab" ];
           switch-windows-backward = [ "<Shift><Alt>Tab" ];
         };
@@ -111,19 +82,20 @@ in
         "org/gnome/mutter" = {
           dynamic-workspaces = true;
           edge-tiling = true;
-        };
-
-        "org/gnome/nautilus/icon-view" = {
-          default-zoom-level = "small-plus";
-        };
-
-        "org/gnome/nautilus/preferences" = {
-          default-folder-viewer = "icon-view";
+          workspaces-only-on-primary = false;
         };
 
         "org/gnome/settings-daemon/plugins/color" = {
           night-light-enabled = true;
+          night-light-schedule-automatic = true;
           night-light-temperature = mkUint32 3386;
+        };
+
+        "org/gnome/settings-daemon/plugins/media-keys" = {
+          custom-keybindings = [
+            "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+            "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
+          ];
         };
 
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
@@ -138,11 +110,15 @@ in
           name = "System monitor";
         };
 
+        "org/gnome/settings-daemon/plugins/power" = {
+          ambient-enabled = false;
+        };
+
         "org/gnome/shell" = {
           favorite-apps = [
             "org.gnome.Nautilus.desktop"
-            "firefox.desktop"
-            "code.desktop"
+            "zen-beta.desktop"
+            "dev.zed.Zed.desktop"
             "element-desktop.desktop"
             "discord.desktop"
           ];
