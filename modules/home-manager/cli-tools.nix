@@ -63,6 +63,8 @@ in
         vim = "hx";
         top = "zenith";
       };
+      # For adopting the new method for my stateVersion
+      loadSessionVariables = true;
     };
 
     programs.carapace = {

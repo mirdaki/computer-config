@@ -47,7 +47,6 @@
     prusa-slicer
     showtime
     ungoogled-chromium
-    vaults
     vlc
     vscode.fhs
     yubikey-manager
