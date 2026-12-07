@@ -144,6 +144,9 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.matthew = import ./hosts/taris/home.nix;
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+              };
             }
             foundryvtt.nixosModules.foundryvtt
           ];

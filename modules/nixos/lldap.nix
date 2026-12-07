@@ -20,7 +20,7 @@ in
   config = lib.mkIf cfg.enable {
 
     # To expose ldap protocol outside of the server
-    networking.firewall.allowedTCPPorts = [ 6360 ];
+    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 6360 ];
 
     services = {
       nginx = {
